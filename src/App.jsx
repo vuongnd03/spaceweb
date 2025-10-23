@@ -10,10 +10,9 @@ import AICallbot from './components/pages/AI_Callbot/AICallbot'
 import OMICXAI from './components/pages/QCAI/OMICXAI'
 import Crm from './components/pages/CRM/Crm'
 import Rpa from './components/pages/RPA/Rpa'
-
+import AnalystQC from './components/pages/QCCAI/AnalystQC'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import AnalystQC from './components/pages/QCCAI/analystQC'
 
 
 function App() {
