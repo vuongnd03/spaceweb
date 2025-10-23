@@ -1,5 +1,5 @@
 import Slider from "react-slick";
-import styles from "../../../styles/Body/Section4.module.css";
+import styles from "../../../styles/body/Section4.module.css";
 
 import img1 from "../../../assets/images/bangkhen.jpg";
 import img2 from "../../../assets/images/dnt.jpg";

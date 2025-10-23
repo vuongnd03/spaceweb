@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 
 import styles from "../../../styles/pages/CRM/Crm.module.css";
-import { AlertTriangle } from "lucide-react";
 import imagecrm from "../../../assets/images/imagecrm.png";
 import crmpeople from "../../../assets/images/crmpeople.png";
-import checkicons from "../../../assets/icons/checkicons.png";
 import feature1 from "../../../assets/logo/tinhnang1.png";
 import feature2 from "../../../assets/logo/tinhnang2.png";
 import feature3 from "../../../assets/logo/tinhnang3.png";
@@ -191,6 +189,8 @@ function Crm() {
         ))}
       </div>
     </div>
+
+        
 
     </div>
   );

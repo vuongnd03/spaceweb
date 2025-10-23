@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import styles from '../../../styles/Body/Section1.module.css';
+import styles from '../../../styles/body/Section1.module.css';
 import img1 from '../../../assets/images/AICB.jpg';
 import img2 from '../../../assets/images/callbotai.jpg';
 import img3 from '../../../assets/images/aispaceqc.jpg';
