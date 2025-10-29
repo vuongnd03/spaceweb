@@ -11,8 +11,13 @@ import OMICXAI from './components/pages/QCAI/OMICXAI'
 import Crm from './components/pages/CRM/Crm'
 import Rpa from './components/pages/RPA/Rpa'
 import AnalystQC from './components/pages/QCCAI/AnalystQC'
+import Introduce  from './components/pages/introduce/Introduce'
+import Rpahcc from './components/pages/RPA/Rpahcc'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'swiper/css';
+import 'swiper/css/pagination';
 
 
 function App() {
@@ -40,6 +45,9 @@ function App() {
         <Route path="/analystqc" element={<AnalystQC />} />
         <Route path="/Crm" element={<Crm />} />
         <Route path="/Rpa" element={<Rpa />} />
+        <Route path="/Introduce" element= {<Introduce />} />
+        <Route path="/Rpahcc" element= {<Rpahcc />} />
+
       </Routes>
       <Footer /> {/* dùng chung */}
     </div>

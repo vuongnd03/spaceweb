@@ -17,7 +17,7 @@
     text-align: center;
 }
 .imgdash img{
-    width: 60%;
+    width: min(60%, 1200px);
     border-radius: 20px;
     margin-top: 20px;
     margin-bottom: 0px;
@@ -37,7 +37,7 @@
   gap: 30px 40px;
   justify-content: center;
   align-items: start;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
@@ -64,6 +64,8 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   justify-self: center; /* card nằm giữa ô grid */
+  width: 100%;
+  max-width: 520px;
 }
 
 .issueCard:hover {
@@ -119,7 +121,7 @@
     color: black;
     font-size: 20px;
     font-weight: 400;
-    margin-top: -20px;
+    margin-top: 0px;
     padding-bottom: 0px;
 }
 
@@ -143,9 +145,10 @@
 }
 
 .featureImage {
-  width: 80%;
+  width: 100%;
   max-width: 600px;
-  height: 400px;
+  height: auto;
+  aspect-ratio: 16/10;
   border-radius: 16px;
   object-fit: cover;
   transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -210,7 +213,7 @@
 
   .featureImage {
     width: 100%;
-    max-width: 320px;
+    max-width: 360px;
   }
 
   .titleRow {
@@ -277,8 +280,8 @@
 }
 
 .dashImage {
-  width: 600px;
-  max-width: 500px;
+  width: 100%;
+  max-width: 600px;
   border-radius: 20px;
   object-fit: cover;
   transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -308,7 +311,7 @@
 
   .dashImage {
     width: 100%;
-    max-width: 450px;
+    max-width: 460px;
   }
 
   .titleRoww {
@@ -408,4 +411,47 @@
     padding-left: 0;
     list-style-position: inside;
   }
+}
+
+/* ====== MOBILE & TABLET GLOBAL TWEAKS ====== */
+@media (max-width: 1024px) {
+  .title h1 { font-size: 28px; margin-top: 100px; }
+  .title p { font-size: 15px; }
+  .title2 h1 { font-size: 28px; margin-top: 60px; }
+}
+
+@media (max-width: 768px) {
+  .imgdash img { width: min(88%, 680px); }
+  .issuesGrid { grid-template-columns: 1fr; gap: 20px; max-width: 620px; padding: 0 12px; }
+  .issueCard { padding: 20px; }
+  .textContent h3 { font-size: 16px; }
+  .textContent p { font-size: 14px; line-height: 1.6; }
+  .title3 h2 { font-size: 26px; }
+  .title3 h3 { font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+  .title h1 { font-size: 24px; margin-top: 90px; }
+  .title p { font-size: 14px; }
+  .title2 h1 { font-size: 24px; }
+  .textWrapper h2, .textWrapperp h2 { font-size: 20px; }
+}
+
+/* ====== LARGE DESKTOP (2K/4K) ====== */
+@media (min-width: 1440px) {
+  .issuesGrid { max-width: 1200px; gap: 36px 48px; }
+}
+
+@media (min-width: 1920px) {
+  .title h1 { font-size: 36px; margin-top: 140px; }
+  .title2 h1 { font-size: 36px; }
+  .imgdash img { width: min(56%, 1400px); }
+  .issuesGrid { max-width: 1400px; gap: 40px 56px; }
+}
+
+@media (min-width: 2560px) {
+  .title h1 { font-size: 40px; margin-top: 180px; }
+  .title2 h1 { font-size: 40px; }
+  .imgdash img { width: min(50%, 1600px); }
+  .issuesGrid { max-width: 1600px; gap: 44px 60px; }
 }

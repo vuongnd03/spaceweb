@@ -1,101 +1,84 @@
-/* --- Khu vực chứa banner --- */
+/* ======================== */
+/* 🔷 BANNER CHÍNH */
+/* ======================== */
 .bannerSection {
-  position: relative;
-  width: 100vw;
-  max-width: 2560px; /* ✅ Giới hạn tối đa cho màn 4K */
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 12px;
-  box-sizing: border-box;
-  padding: 0 10px; /* Giữ khoảng cách nhẹ hai bên */
-}
-
-/* --- Ảnh banner --- */
-.bannerImage {
-  display: block;
   width: 100%;
-  height: 450px; /* ✅ Cho phép tỉ lệ gốc ảnh */
-  aspect-ratio: 16 / 9; /* ✅ Giữ đúng tỉ lệ cho các màn hình rộng */
-  object-fit: cover; /* ✅ Không méo hình, tự cắt vùng dư */
-  border-radius: 12px;
-  margin-top: 90px; /* Giữ khoảng cách với navbar */
-  transition: transform 0.6s ease, filter 0.3s ease;
+  max-width: 100vw;
+  overflow: hidden;
+  position: relative;
+  margin-top: clamp(56px, 8vw, 70px);
+  background-color: #000;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Hiệu ứng hover nhẹ chuyên nghiệp */
-.bannerImage:hover {
-  transform: scale(1.02);
-  filter: brightness(1.05);
+/* SwiperSlide */
+.swiperSlide {
+  width: 100% !important;
+  display: block;
 }
 
-/* --- Dots điều hướng --- */
-.dotsContainer {
+/* Ảnh banner */
+.bannerImage {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Pagination Dots */
+.swiper-pagination {
   position: absolute;
-  bottom: 25px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 12px;
-  z-index: 5;
+  gap: 8px;
+  z-index: 10;
 }
 
-.dot {
-  width: 14px;
-  height: 14px;
-  background-color: rgba(255, 255, 255, 0.4);
+.swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background-color: #ccc;
+  opacity: 1;
   border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  transition: all 0.3s ease;
 }
 
-.dot:hover {
-  background-color: rgba(255, 255, 255, 0.9);
+.swiper-pagination-bullet-active {
+  background-color: #0078ff;
   transform: scale(1.2);
 }
 
-.active {
-  background-color: #fff;
-}
+/* ======================== */
+/* RESPONSIVE */
 
-/* --- Responsive --- */
-
-/* Màn hình laptop (1366x768, 1920x1080) */
-@media (max-width: 1920px) {
+/* Điện thoại rất nhỏ (<=360px) */
+/* Điện thoại nhỏ */
+@media (max-width: 600px) {
   .bannerImage {
-    aspect-ratio: 16 / 9;
-    margin-top: 90px;
-  }
-}
-
-/* Màn hình 2K (2560x1440) */
-@media (min-width: 1921px) and (max-width: 3000px) {
-  .bannerImage {
-    aspect-ratio: 21 / 9; /* ✅ Cho màn siêu rộng */
-  }
-}
-
-/* Màn hình 4K */
-@media (min-width: 3001px) {
-  .bannerSection {
-    max-width: 3840px;
-  }
-  .bannerImage {
-    aspect-ratio: 21 / 9;
+    aspect-ratio: 4 / 3;
   }
 }
 
 /* Tablet */
-@media (max-width: 992px) {
+@media (min-width: 601px) and (max-width: 1024px) {
   .bannerImage {
-    aspect-ratio: 16 / 9;
-    margin-top: 80px;
+    aspect-ratio: 16 / 10;
   }
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+/* Laptop */
+@media (min-width: 1025px) and (max-width: 1600px) {
   .bannerImage {
-    aspect-ratio: 4 / 3; /* ✅ Cắt gọn cho màn dọc */
-    margin-top: 70px;
+    aspect-ratio: 16 / 6;
+  }
+}
+
+/* Desktop lớn */
+@media (min-width: 1601px) {
+  .bannerImage {
+    aspect-ratio: 21 / 9;
   }
 }

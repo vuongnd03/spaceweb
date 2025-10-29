@@ -6,6 +6,7 @@ import img2 from "../../../assets/images/image11.png";
 import img3 from "../../../assets/images/image12.png";
 import img4 from "../../../assets/images/image13.png";
 import img5 from "../../../assets/images/image14.png";
+import video from "../../../assets/video/Qcmpp.mp4";
 
 function OMICXAI() {
      const issues = [
@@ -122,11 +123,13 @@ const cardData = [
             <div className={styles.container}>
                  <video
                     className={styles.backgroundVideo}
-                    src="./src/assets/video/Qcmpp.mp4" // đường dẫn đến video của bạn
+                    src={video}
                     autoPlay
                     loop
                     muted
                     playsInline
+                    controls={false}
+                    preload="auto"
                 />
             </div>
             <div className={styles.title2}>
@@ -167,7 +170,7 @@ const cardData = [
                 </div>
             </div>
 
-            <div className={styles.solutionsContainer}>
+      <div className={styles.solutionsContainer}>
       <h2 className={styles.mainTitle}>
         OmiCX trong hành trình <br /> chuyển đổi số của các ngành
       </h2>

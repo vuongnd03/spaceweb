@@ -1,74 +1,94 @@
 import React, { useState } from 'react';
+import { Navbar, Nav, Container, NavDropdown } from 'react-bootstrap';
+import logo from '../../../assets/logo/logoaispacee.png';
 import styles from '../../../styles/Header/Navbar.module.css';
-import { FaSearch, FaBars, FaTimes, FaChevronDown } from 'react-icons/fa';
-import logo from '../../../assets/logo/aispace.jpg';
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false); // ✅ Trạng thái mở dropdown
+const NavBar = () => {
+  const [activePlatform, setActivePlatform] = useState('RPA');
+  const [showDropdown, setShowDropdown] = useState(false);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
+  const platforms = [
+    { key: 'RPA', name: 'Nền tảng RPA' },
+    { key: 'AI', name: 'Nền tảng AI' },
+    { key: 'SO', name: 'Nền tảng Số' },
+  ];
+
+  const products = {
+    RPA: [
+      { name: 'RPA hành chính công', link: '/Rpahcc' },
+      { name: 'RPA logistic', link: '/Rpa' },
+      { name: 'RPA Sản Xuất', link: '/Rpa' },
+      { name: 'RPA Tài chính - Bảo hiểm', link: '/Rpa' },
+    ],
+    AI: [
+      { name: 'AI Bot', link: '/analystqc' },
+      { name: 'AI Hotline(BIVA)', link: '/analystqc' },
+      { name: 'AI QC Agent', link: '/omicxai' },
+      { name: 'CHAT bot', link: '/aicallbot' },
+    ],
+    SO: [{ name: 'Digital Stem Lecture', link: '/erp' }],
+  };
+
+  const handleDropdownToggle = (isOpen) => {
+    setShowDropdown(isOpen);
+  };
 
   return (
-    <header className={styles.navbar}>
-      <div className={styles.container}>
+    <Navbar expand="lg" bg="light" fixed="top" className={`${styles.navbar} shadow-sm`}>
+      <Container>
         {/* Logo */}
-        <div className={styles.logo}>
-          <a href="/">
-            <img src={logo} alt="AISPACE Logo" />
-          </a>
-        </div>
+        <Navbar.Brand href="/" className={styles.navbarBrand}>
+          <img src={logo} alt="AISPACE Logo" height={40} />
+        </Navbar.Brand>
 
-        {/* Nút menu cho mobile */}
-        <div className={styles.mobileMenuIcon} onClick={toggleMenu}>
-          {isMenuOpen ? <FaTimes /> : <FaBars />}
-        </div>
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className={styles.centerNav}>
+            <Nav.Link href="/" className={styles.navLink}>TRANG CHỦ</Nav.Link>
+            <Nav.Link href="/Introduce" className={styles.navLink}>GIỚI THIỆU</Nav.Link>
 
-        {/* Các mục menu */}
-        <nav className={`${styles.navMenu} ${isMenuOpen ? styles.active : ''}`}>
-          <a href="/">TRANG CHỦ</a>
-          <a href="#about">GIỚI THIỆU</a>
-
-          {/* 🔽 Menu có dropdown */}
-          <div className={styles.dropdown}>
-            <button className={styles.dropdownToggle} onClick={toggleDropdown}>
-              SẢN PHẨM <FaChevronDown className={styles.arrowIcon} />
-            </button>
-            {isDropdownOpen && (
+            {/* ========== SẢN PHẨM ========== */}
+            <NavDropdown
+              title="SẢN PHẨM"
+              id="products-dropdown"
+              className={styles.customDropdown}
+              show={showDropdown}
+              onToggle={handleDropdownToggle}
+              autoClose="outside" // ⬅️ chỉ đóng khi click ra ngoài
+            >
               <div className={styles.dropdownMenu}>
-                 <div className={styles.dropdownColumn}>
-                    <a href="/Crm">Phần mềm CRM</a>
-                    <a href="Rpa">Phần mềm RPA</a>
-                    <a href="#sanpham3">Phân tích dữ liệu</a>
-                  </div>
-                  <div className={styles.dropdownColumn}>
-                    <a href="/analystqc">AI CALLBOT QC</a>
-                    <a href="/omicxai">AI CALLBOT CX</a>
-                    <a href="/aicallbot">CALLBOT AI</a>
-                  </div>
+                {/* Cột trái - nền tảng */}
+                <div className={styles.platformList}>
+                  {platforms.map((pf) => (
+                    <button
+                      key={pf.key}
+                      className={`${styles.platformButton} ${activePlatform === pf.key ? styles.activePlatform : ''}`}
+                      onClick={() => setActivePlatform(pf.key)}
+                    >
+                      {pf.name}
+                    </button>
+                  ))}
                 </div>
-             
-            )}
-          </div>
 
-          <a href="#news">TIN TỨC</a>
-          <a href="#contact">LIÊN HỆ</a>
- 
-        </nav>
+                {/* Cột phải - sản phẩm con */}
+                <div className={styles.productList}>
+                  {products[activePlatform].map((item, index) => (
+                    <a key={index} href={item.link}>
+                      {item.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </NavDropdown>
 
-        {/* Thanh tìm kiếm */}
-        <div className={styles.searchAndIcons}>
-          <div className={styles.searchBox}>
-            <input type="text" placeholder="Tìm kiếm..." />
-            <button className={styles.searchButton}>
-              <FaSearch />
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
+            {/* Các mục khác */}
+            <Nav.Link href="#news" className={styles.navLink}>TIN TỨC</Nav.Link>
+            <Nav.Link href="#contact" className={styles.navLink}>LIÊN HỆ</Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
   );
 };
 
-export default Navbar;
+export default NavBar;

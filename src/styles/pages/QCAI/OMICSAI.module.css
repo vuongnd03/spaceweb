@@ -1,5 +1,4 @@
 
-
 .title h1{
     margin-top: 180px;
     text-align: center;
@@ -21,24 +20,26 @@
 .container {
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 500px;
   overflow: hidden;
-  text-align: center;
-  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px 0;
+  padding: 10px;
+  margin-bottom: 90px;
 }
 
 .backgroundVideo {
-  position: absolute;
-  border-radius: 20px;
-  top: 0;
-  left: 0;
-  justify-items: center;
   position: relative;
+  border-radius: 20px;
   width: 50%;
+  max-width: 800px;
   height: 500px;
   object-fit: cover; /* cắt viền đen, video phủ đầy khung */
   object-position: center; /* canh giữa video */
-  z-index: -1; /* đưa video ra sau nội dung */
+  z-index: 1;
+  display: block;
 }
 
 .title {
@@ -98,7 +99,7 @@
 
 .title2{
     font-size: 1.7rem;
-    margin-top: -90px;
+    margin-top: 0px;
     margin-bottom: 90px;
     text-align: center;
     font-weight: 600;
@@ -171,6 +172,79 @@
   color: #555;
   font-size: 15px;
   line-height: 1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+  /* Video: lớn hơn một chút ở tablet */
+  .backgroundVideo {
+    width: 70%;
+    height: 420px;
+  }
+
+  /* Issues: chuyển 2 cột trên tablet để dễ đọc */
+  .issuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Tiêu đề đầu trang */
+  .title h1 { font-size: 32px; margin-top: 100px; }
+  .title h2 { font-size: 20px; }
+  .title p  { font-size: 14px; }
+
+  /* Video: full-width giữ tỉ lệ 16:9 */
+  .container { min-height: 0; margin: 24px 0 64px; padding: 0 12px; }
+  .backgroundVideo {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  /* 2 ô tiêu đề grid phía trên video */
+  .containergrid { gap: 16px; margin-top: -1rem; }
+  .titlegrid1 { width: 160px; height: 96px; }
+  .titlegrid1 h2 { font-size: 1.2rem; margin-bottom: 0; }
+
+  /* Issues: 1 cột, thẻ gọn lại, chữ dễ đọc */
+  .issuesGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 650px;
+    padding: 0 12px;
+  }
+  .issueCard { padding: 18px; }
+  .icon { width: 24px; height: 24px; }
+  .textContent h3 { font-size: 16px; }
+  .textContent p  { font-size: 14px; line-height: 1.6; }
+
+  .title2 { font-size: 1.4rem; margin-top: -40px; margin-bottom: 40px; }
+}
+
+@media (max-width: 480px) {
+  /* Tiêu đề đầu trang nhỏ gọn hơn */
+  .title h1 { font-size: 28px; margin-top: 180px; }
+  .title h2 { font-size: 18px; }
+  .title p  { font-size: 13px; }
+
+  /* Video full width, bo góc nhỏ hơn */
+  .container { margin: 16px 0 48px; padding: 0 10px; }
+  .backgroundVideo { border-radius: 12px; aspect-ratio: 16 / 9; }
+
+  /* Issues tối ưu đọc trên mobile */
+  .issuesGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 520px;
+  }
+  .issueCard { padding: 16px; }
+  .textContent h3 { font-size: 15px; }
+  .textContent p  { font-size: 13px; line-height: 1.6; }
 }
 /* --- CSS CHO PHẦN LỜI GIẢI TOÀN DIỆN --- */
 
@@ -347,4 +421,106 @@
   .solutionsGrid {
     grid-template-columns: 1fr; /* 1 cột trên mobile */
   }
+}
+
+/* ================= DESKTOP LARGE BREAKPOINTS ================ */
+@media (min-width: 1200px) {
+  /* Title lớn hơn vừa phải và đẩy xuống hợp lý khi có navbar fixed */
+  .title h1 { font-size: 48px; margin-top: 160px; }
+  .title h2 { font-size: 26px; }
+  .title p  { font-size: 16px; }
+
+  /* Video cân đối trên màn lớn */
+  .container { min-height: 560px; }
+  .backgroundVideo {
+    width: 45%;
+    max-width: 960px;
+    height: 560px;
+    border-radius: 18px;
+  }
+
+  /* 2 khối tiêu đề nhỏ phía trên: tăng khoảng cách nhẹ */
+  .containergrid { gap: 40px; }
+
+  /* Issues vùng rộng hơn một chút, thoáng hơn */
+  .issuesGrid {
+    max-width: 1200px;
+    gap: 36px 48px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .title h1 { font-size: 56px; margin-top: 180px; }
+  .title h2 { font-size: 28px; }
+
+  .container { min-height: 640px; }
+  .backgroundVideo {
+    width: 40%;
+    max-width: 1100px;
+    height: 640px;
+    border-radius: 20px;
+  }
+
+  .issuesGrid {
+    max-width: 1400px;
+    gap: 40px 56px;
+  }
+}
+
+/* ================= 2K (WQHD/1440p & 1080p wide) ================ */
+@media (min-width: 1920px) {
+  .title h1 { font-size: 64px; margin-top: 200px; }
+  .title h2 { font-size: 30px; }
+  .title p  { font-size: 18px; }
+
+  .container { min-height: 760px; }
+  .backgroundVideo {
+    width: 38%;
+    max-width: 1400px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 22px;
+  }
+
+  .containergrid { gap: 48px; }
+
+  .issuesGrid { max-width: 1600px; gap: 44px 60px; }
+  .solutionsGrid { max-width: 1600px; }
+}
+
+/* ================= 4K (UHD 3840px) ================ */
+@media (min-width: 2560px) {
+  .title h1 { font-size: 72px; margin-top: 240px; }
+  .title h2 { font-size: 34px; }
+  .title p  { font-size: 20px; }
+
+  .container { min-height: 880px; }
+  .backgroundVideo {
+    width: 32%;
+    max-width: 1800px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+  }
+
+  .issuesGrid { max-width: 2000px; gap: 48px 72px; }
+  .solutionsGrid { max-width: 2000px; }
+}
+
+@media (min-width: 3840px) {
+  .title h1 { font-size: 84px; margin-top: 280px; }
+  .title h2 { font-size: 38px; }
+  .title p  { font-size: 22px; }
+
+  .container { min-height: 1040px; }
+  .backgroundVideo {
+    width: 28%;
+    max-width: 2200px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 26px;
+  }
+
+  .issuesGrid { max-width: 2400px; gap: 56px 84px; }
+  .solutionsGrid { max-width: 2400px; }
 }

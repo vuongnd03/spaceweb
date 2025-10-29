@@ -1,28 +1,31 @@
-.title{
-    margin-top: 100px;
-    color: rgb(59, 59, 128);
-    text-align: center;
+/* General Layout */
+.title {
+  margin-top: 100px;
+  color: rgb(59, 59, 128);
+  text-align: center;
 }
-.title h1{
-    font-size: 35px;
-    margin-bottom: 0;
-}
-.title h2{
-    margin-top: 5px;
-}
-.khainiem p{
-    font-size: 18px;
-    line-height: 1.4;
-    color: #333;
-    margin-top: 20px;
-    text-align: center;
-     /* Thụt vào 2 bên lề */
-    margin-left: 80px;
-    margin-right: 80px;
 
-    text-align: justify; /* căn đều hai bên */
-    text-indent: 30px;   /* thụt đầu dòng đoạn văn */
+.title h1 {
+  font-size: 35px;
+  margin-bottom: 0;
 }
+
+.title h2 {
+  margin-top: 5px;
+}
+
+.khainiem p {
+  font-size: 18px;
+  line-height: 1.4;
+  color: #333;
+  margin-top: 20px;
+  text-align: center;
+  margin-left: 80px;
+  margin-right: 80px;
+  text-align: justify;
+  text-indent: 30px;
+}
+
 /* Container chia 2 cột: trái là text, phải là ảnh */
 .container {
   display: flex;
@@ -40,6 +43,7 @@
   flex-direction: column;
   gap: 16px;
   margin-left: 90px;
+  
 }
 
 /* Ảnh bên phải */
@@ -50,19 +54,20 @@
 }
 
 .imageRPA img {
-  max-width: 80%; /* ảnh nhỏ gọn */
+  max-width: 90%;
   height: auto;
   border-radius: 10px;
   object-fit: cover;
 }
 
+/* Icon */
 .icon {
-  background: none;       /* ❌ Xóa nền */
-  border: none;           /* ❌ Xóa viền */
-  border-radius: 0;       /* ❌ Không bo tròn */
-  padding: 0;             /* ❌ Không tạo khoảng bao */
-  color: #2a9d8f;         /* ✅ Màu icon */
-  font-size: 2.8rem;      /* ✅ To rõ */
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: #2a9d8f;
+  font-size: 2.8rem;
   margin-right: 14px;
   line-height: 1;
   display: inline-flex;
@@ -99,24 +104,12 @@
     opacity: 1;
   }
 }
-
-/* Responsive cho mobile */
-@media (max-width: 768px) {
-  .container {
-    flex-direction: column;
-    text-align: left;
-  }
-
-  .imageRPA img {
-    max-width: 100%;
-    margin-top: 20px;
-  }
-}
-/* Container chính */
+/* Solutions Cards */
+/* Solutions Cards */
 .solutionsContainer {
   width: 100%;
   padding: 60px 20px;
-  background-color: #f8f9fa; /* Màu nền xám nhạt */
+  background-color: #f8f9fa;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -133,32 +126,31 @@
 /* Lưới chứa các card */
 .solutionsGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Mặc định 3 cột */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Mặc định hiển thị một hàng */
   gap: 28px;
   max-width: 1200px;
   margin: 0 auto;
+  justify-items: center; /* Đảm bảo căn giữa các phần tử */
 }
 
 /* Kiểu dáng cho mỗi card */
 .solutionCard {
   background-color: #ffffff;
   border-radius: 16px;
-  /* Viền sẽ lấy màu từ biến --card-accent-color được truyền từ JSX */
   border: 2px solid var(--card-accent-color);
-  overflow: hidden; /* Rất quan trọng: để bo góc hoạt động đúng */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .solutionCard:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0, 30, 80, 0.1);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 30, 80, 0.1);
 }
 
-/* Phần tag ngành nghề (phần có màu) */
+/* Phần tag ngành nghề */
 .industryTag {
-  /* Nền cũng sẽ lấy màu từ biến */
   background-color: var(--card-accent-color);
   padding: 12px 20px;
 }
@@ -173,7 +165,7 @@
 /* Phần nội dung mô tả bên dưới */
 .cardContent {
   padding: 20px;
-  flex-grow: 1; /* Giúp các card có chiều cao bằng nhau */
+  flex-grow: 1;
 }
 
 .cardContent p {
@@ -181,43 +173,161 @@
   font-size: 15px;
   line-height: 1.7;
   color: #495057;
+  word-wrap: break-word; /* Giúp text xuống dòng khi cần */
 }
 
-/* CSS Responsive */
-@media (max-width: 992px) {
+/* Responsive */
+@media (max-width: 1024px) {
+  .title h1 { font-size: 32px; }
+  .khainiem p { margin-left: 40px; margin-right: 40px; font-size: 17px; }
+  .container { gap: 28px; padding: 28px; }
   .solutionsGrid {
-    grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet */
+    grid-template-columns: repeat(2, 1fr); /* Hiển thị 2 cột trên tablet */
+    justify-items: center;
+  }
+
+  .cardContent p {
+    font-size: 14px;
   }
 }
 
 @media (max-width: 600px) {
+  /* Khi màn hình nhỏ hơn 600px, chia thành 1 cột cho mỗi hàng */
+  .solutionsGrid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .cardContent p {
+    font-size: 13px;
+  }
+
   .mainTitle {
     font-size: 28px;
   }
-  .solutionsGrid {
-    grid-template-columns: 1fr; /* 1 cột trên mobile */
+}
+
+/* Mobile & Tablet layout for hero and content */
+@media (max-width: 900px) {
+  .container { flex-direction: column; text-align: center; padding: 24px; gap: 20px; }
+  .content { margin-left: 0; align-items: center; }
+  .content h2 { font-size: 18px; }
+  .imageRPA img { max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .title { margin-top: 80px; }
+  .title h1 { font-size: 28px; }
+  .khainiem p { margin-left: 16px; margin-right: 16px; font-size: 15px; text-indent: 20px; }
+}
+
+@media (max-width: 480px) {
+  .title h1 { font-size: 24px; }
+}
+
+/* Large desktop scaling (2K/4K) */
+@media (min-width: 1440px) {
+  .solutionsGrid { max-width: 1400px; gap: 32px; }
+}
+
+@media (min-width: 1920px) {
+  .title { margin-top: 120px; }
+  .title h1 { font-size: 40px; }
+  .khainiem p { margin-left: 120px; margin-right: 120px; font-size: 19px; }
+  .solutionsGrid { max-width: 1600px; gap: 36px; }
+  .container2, .container3 { max-width: 1800px; }
+}
+
+@media (min-width: 2560px) {
+  .title { margin-top: 160px; }
+  .title h1 { font-size: 46px; }
+  .khainiem p { margin-left: 180px; margin-right: 180px; font-size: 20px; }
+  .solutionsGrid { max-width: 2000px; gap: 40px; }
+  .container2, .container3 { max-width: 2000px; }
+}
+
+/* Container chính */
+/*Logistic*/
+/* -------------------- LOGISTIC SECTION -------------------- */
+.container2 {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 60px 8%;
+  background-color: #f9fbfd;
+}
+
+.titleLogistic {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Video bên trái */
+.videoRPA1 {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: block;
+  margin: 0 auto;
+}
+
+/* Text bên phải */
+.textContainer1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 40px;
+}
+
+.textContainer1 h6 {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* Icon */
+.icon {
+  color: #0284c7;
+  font-size: 22px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container2 {
+    padding: 40px 5%;
+  }
+
+  .textContainer1 {
+    padding: 20px;
   }
 }
 
-/* --- Reset toàn cục để tránh tràn --- */
-html, body {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  overflow-x: hidden; /* ✅ không cho cuộn ngang */
+@media (max-width: 768px) {
+  .container2 .MuiGrid-container {
+    flex-direction: column-reverse !important;
+  }
+
+  .videoRPA1 {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .textContainer1 {
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
-*, *::before, *::after {
-  box-sizing: inherit;
-}
-
-
-
-
-/* --- Container tổng --- */
-.container2 {
+/*Finance*/
+.container3 {
   width: 100%;
-  max-width: 1600px;            /* ✅ Cho phép video và text rộng hơn */
+  max-width: 1600px;
   margin: 0 auto;
   padding: 50px 30px;
   background-color: #f9fbfd;
@@ -228,7 +338,7 @@ html, body {
   overflow-x: hidden;
 }
 
-/* --- Tiêu đề chính --- */
+/* Tiêu đề chính */
 .titleLogistic {
   text-align: center;
 }
@@ -241,16 +351,16 @@ html, body {
   line-height: 1.2;
 }
 
-/* --- Bố cục 2 cột chính --- */
+/* Bố cục 2 cột chính */
 .contentWrapper {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;   /* ✅ Video to hơn text */
+  grid-template-columns: 1.3fr 1fr;
   gap: 40px;
   width: 100%;
   align-items: start;
 }
 
-/* ----- Video bên trái ----- */
+/* Video bên trái */
 .videoContainer {
   width: 100%;
   height: 100%;
@@ -259,7 +369,7 @@ html, body {
 .videoRPA {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9; /* ✅ Giữ tỷ lệ video chuẩn */
+  aspect-ratio: 16 / 9;
   border-radius: 16px;
   object-fit: cover;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
@@ -270,144 +380,26 @@ html, body {
   transform: scale(1.02);
 }
 
-/* ----- Text bên phải ----- */
+/* Text bên phải */
 .textContainer {
-  display: grid;
-  grid-template-columns: 1fr; /* ✅ 1 cột text để chữ to rõ ràng */
-  gap: 14px;
-  width: 100%;
-}
-
-.textContainer h3 {
-  font-size: 1.6rem;      /* ✅ To rõ ràng */
-  font-weight: 600;
-  display: flex;
-  align-items: flex-start;
-  line-height: 1.4;
-  color: #2b2d42;
-  transition: color 0.3s ease;
-  cursor: pointer;
-  margin: 10px;
-}
-.icon {
-  flex-shrink: 0;
-  background: none !important;  /* ❌ Xóa nền nếu bị ảnh hưởng từ CSS cũ */
-  border: none !important;      /* ❌ Xóa viền */
-  border-radius: 0 !important;  /* ❌ Không bo tròn */
-  padding: 0 !important;        /* ❌ Không khoảng bao quanh */
-
-  color: #2a9d8f;              /* ✅ Màu icon mặc định */
-  font-size: 2.8rem;           /* ✅ To rõ ràng (có thể tăng tùy ý) */
-  margin-right: 14px;          /* ✅ Cách chữ vừa đẹp */
-  margin-top: 2px;             /* ✅ Căn chỉnh theo chữ */
-  line-height: 1;
-  display: inline-flex;        /* ✅ Căn icon thẳng hàng với text */
-  align-items: center;
-  justify-content: center;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.textContainer h3:hover {
-  color: #1d3557;
-}
-
-.textContainer h3:hover .icon {
-  color: #e63946;         /* ✅ icon đổi màu khi hover */
-  transform: scale(1.15); /* ✅ icon phóng nhẹ, tạo điểm nhấn */
-}
-
-
-/* ----- Responsive ----- */
-@media (max-width: 1024px) {
-  .contentWrapper {
-    grid-template-columns: 1fr;
-  }
-
-  .videoRPA {
-    aspect-ratio: 16 / 9;
-  }
-
-  .textContainer h3 {
-    text-align: center;
-    justify-content: center;
-  }
-
-  .icon {
-    margin-right: 8px;
-  }
-}
-
-@media (max-width: 600px) {
-  .titleLogistic h2 {
-    font-size: 1.8rem;
-  }
-
-  .textContainer h3 {
-    font-size: 1.1rem;
-  }
-
-  .icon {
-    font-size: 1.3rem;
-  }
-}
-
-
-
-
-.container3 {
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 50px 30px;
-  background-color: #f9fbfd;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 40px;
-}
-
-.titleFinance {
-  text-align: center;
-}
-
-.titleFinance h2 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #1d3557;
-  margin-bottom: 20px;
-  line-height: 1.2;
-}
-
-/* --- Bố cục 2 cột (Text trái - Video phải) --- */
-.contentWrapper2 {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr; /* ✅ Text nhỏ hơn một chút */
-  gap: 40px;
-  width: 100%;
-  align-items: start;
-}
-
-/* Text bên trái */
-.textContainer2 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
   width: 100%;
 }
 
-.textContainer2 h3 {
+.textContainer h3 {
   font-size: 1.6rem;
   font-weight: 600;
   display: flex;
   align-items: flex-start;
   line-height: 1.4;
   color: #2b2d42;
-  margin: 10px 0;
   transition: color 0.3s ease;
   cursor: pointer;
 }
 
-.textContainer2 h3:hover {
+.textContainer h3:hover {
   color: #1d3557;
 }
 
@@ -429,7 +421,7 @@ html, body {
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.textContainer2 h3:hover .icon {
+.textContainer h3:hover .icon {
   color: #e63946;
   transform: scale(1.15);
 }
@@ -450,15 +442,13 @@ html, body {
   transition: transform 0.4s ease;
 }
 
-
-
 /* Responsive */
 @media (max-width: 1024px) {
-  .contentWrapper2 {
+  .contentWrapper {
     grid-template-columns: 1fr;
   }
 
-  .textContainer2 h3 {
+  .textContainer h3 {
     text-align: center;
     justify-content: center;
   }
@@ -469,11 +459,11 @@ html, body {
 }
 
 @media (max-width: 600px) {
-  .titleFinance h2 {
+  .titleLogistic h2 {
     font-size: 1.8rem;
   }
 
-  .textContainer2 h3 {
+  .textContainer h3 {
     font-size: 1.1rem;
   }
 

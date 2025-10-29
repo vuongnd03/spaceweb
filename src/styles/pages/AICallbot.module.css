@@ -28,12 +28,12 @@
 
 .issuesGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Luôn 2 cột */
+  grid-template-columns: repeat(2, minmax(280px, 1fr)); /* 2 cột linh hoạt */
   justify-content: center;               /* Canh giữa grid */
   align-items: start;
   gap: 30px 40px;                        /* Khoảng cách giữa hàng và cột */
-  max-width: 1000px;    
-    margin: 0 auto;            /* căn giữa grid trong container */                 /* Giới hạn chiều rộng để card không giãn hết */
+  max-width: 1100px;
+  margin: 0 auto;            /* căn giữa grid trong container */
 }
 
 .issueCard {
@@ -46,7 +46,8 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   justify-self: center; /* Giúp mỗi card nằm giữa trong ô của grid */
-  width: 450px;          /* Chiều rộng đồng đều cho 4 card */
+  width: 100%;
+  max-width: 520px;          /* Giới hạn để không quá rộng */
 }
 
 .issueCard:hover {
@@ -286,6 +287,10 @@
 
 /* --- Responsive --- */
 @media (max-width: 1024px) {
+  .title { margin-top: 130px; }
+  .title h1 { font-size: 32px; }
+  .title p { font-size: 16px; }
+
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -303,6 +308,20 @@
   .wrapper {
     padding: 60px 6%;
   }
+  .title { margin-top: 120px; }
+  .title h1 { font-size: 28px; }
+  .title p { font-size: 15px; }
+
+  /* Issues: 1 cột trên mobile */
+  .issuesGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 620px;
+    padding: 0 12px;
+  }
+  .issueCard { padding: 20px; }
+  .textContent h3 { font-size: 16px; }
+  .textContent p { font-size: 14px; }
 
   .header h2 {
     font-size: 26px;
@@ -323,8 +342,47 @@
   .iconBox {
     margin-left: 20px;
   }
+
+  /* OMIBOT header: xếp dọc trên mobile */
+  .omibotHeader {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+  }
+  .omibotHeader p { text-align: center; }
+  .omibotGrid { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 480px) {
+  .title { margin-top: 110px; }
+  .title h1 { font-size: 24px; }
+  .title p { font-size: 14px; }
+  .issueCard { padding: 16px; }
+  .textContent h3 { font-size: 15px; }
+  .textContent p { font-size: 13px; }
+}
+
+/* --- Large desktop (2K, 4K) --- */
+@media (min-width: 1440px) {
+  .issuesGrid { max-width: 1200px; gap: 36px 48px; }
+  .omibotSection { max-width: 1200px; }
+}
+
+@media (min-width: 1920px) {
+  .title { margin-top: 180px; }
+  .title h1 { font-size: 42px; }
+  .title p { font-size: 18px; }
+  .issuesGrid { max-width: 1400px; gap: 40px 56px; }
+  .omibotSection { max-width: 1400px; }
+}
+
+@media (min-width: 2560px) {
+  .title { margin-top: 220px; }
+  .title h1 { font-size: 48px; }
+  .issuesGrid { max-width: 1600px; gap: 44px 60px; }
+  .omibotSection { max-width: 1600px; }
+}
 
 
 
